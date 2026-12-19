@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081b16">
+  <meta name="description" content="Forest Guard AI — wildfire intelligence and early-warning dashboard prototype.">
+  <title>Forest Guard AI — Wildfire Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">F<span>+</span></span><span><b>FOREST<span>GUARD</span></b><small>INTELLIGENCE PLATFORM</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav">
+      <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+      <a class="nav-link" href="#risk"><span class="nav-icon">◉</span>Risk intelligence</a>
+      <a class="nav-link" href="#zones"><span class="nav-icon">⌖</span>Forest zones</a>
+      <a class="nav-link" href="#sensors"><span class="nav-icon">⌁</span>Sensor telemetry</a>
+      <a class="nav-link" href="#events"><span class="nav-icon">▤</span>Events & alerts</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-status"><span class="pulse-dot"></span><div><b>Demo environment</b><small>Virtual telemetry active</small></div></div>
+      <div class="profile"><div class="profile-avatar">FG</div><div><b>Forest Operations</b><small>Demo administrator</small></div><span class="profile-more">···</span></div>
+    </div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark">F<span>+</span></span><b>FORESTGUARD</b></div>
+      <div class="breadcrumb">OPERATIONS <span>/</span> <b>OVERVIEW</b></div>
+      <div class="topbar-right"><div class="system-state"><i></i> ALL SYSTEMS SIMULATED</div><button class="icon-button" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">◐</button><div class="top-avatar">FO</div></div>
+    </header>
+
+    <section class="hero reveal">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> FOREST PROTECTION NETWORK <span class="live-tag"><i></i> LIVE DEMO</span></div>
+        <h1>See the risk.<br><em>Protect what matters.</em></h1>
+        <p>Environmental intelligence designed to help forest teams identify changing conditions and investigate potential wildfire threats earlier.</p>
+        <div class="hero-actions"><a href="#risk" class="button button-light">Explore risk intelligence <span>↗</span></a><span class="hero-note"><span class="mini-shield">◇</span> Monitoring prototype</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-sun"></div>
+        <div class="forest-layer layer-back"></div><div class="forest-layer layer-mid"></div><div class="forest-layer layer-front"></div>
+        <div class="hero-coordinate">11° 01' N &nbsp; 76° 57' E<br><span>ILLUSTRATIVE REGION</span></div>
+        <div class="hero-signal"><span class="signal-dot"></span><span>NETWORK<br><b>MONITORING</b></span></div>
+      </div>
+      <div class="hero-index"><span>PLATFORM STATUS</span><b>01 <small>/ 04</small></b></div>
+    </section>
+
+    <section class="section-title reveal"><div><div class="eyebrow dark">NETWORK SNAPSHOT</div><h2>Environmental overview</h2><p>Simulated telemetry across your virtual monitoring network.</p></div><div class="updated"><span class="refresh-icon">↻</span><span id="lastUpdated">Updated just now</span></div></section>
+
+    <section class="metric-grid" id="sensors">
+      <article class="metric-card reveal"><div class="metric-head"><span>Air temperature</span><span class="metric-symbol orange">☼</span></div><div class="metric-number"><strong id="tempVal">32.0</strong><small>°C</small></div><div class="metric-foot"><span class="metric-indicator"></span> Ambient reading <span class="metric-foot-right">TEMP</span></div><div class="sparkline"><svg viewBox="0 0 220 35" preserveAspectRatio="none"><path d="M0 28 C20 27 23 18 43 21 S65 28 83 17 S110 18 130 12 S160 20 180 9 S205 12 220 4" /></svg></div></article>
+      <article class="metric-card reveal"><div class="metric-head"><span>Relative humidity</span><span class="metric-symbol blue">◌</span></div><div class="metric-number"><strong id="humidityVal">48</strong><small>%</small></div><div class="metric-foot"><span class="metric-indicator blue-dot"></span> Moisture in air <span class="metric-foot-right">HUMIDITY</span></div><div class="sparkline blue-line"><svg viewBox="0 0 220 35" preserveAspectRatio="none"><path d="M0 9 C20 12 30 5 50 15 S80 29 100 17 S130 8 150 19 S190 28 220 12" /></svg></div></article>
+      <article class="metric-card reveal"><div class="metric-head"><span>Smoke index</span><span class="metric-symbol violet">≋</span></div><div class="metric-number"><strong id="smokeVal">12</strong><small>%</small></div><div class="metric-foot"><span class="metric-indicator violet-dot"></span> Simulated sensor index <span class="metric-foot-right">SMOKE</span></div><div class="sparkline violet-line"><svg viewBox="0 0 220 35" preserveAspectRatio="none"><path d="M0 26 C30 22 35 28 55 20 S90 24 110 12 S150 20 165 11 S195 15 220 5" /></svg></div></article>
+      <article class="metric-card reveal"><div class="metric-head"><span>Wind speed</span><span class="metric-symbol green">↝</span></div><div class="metric-number"><strong id="windVal">14</strong><small>km/h</small></div><div class="metric-foot"><span class="metric-indicator"></span> Local wind estimate <span class="metric-foot-right">WIND</span></div><div class="sparkline"><svg viewBox="0 0 220 35" preserveAspectRatio="none"><path d="M0 24 C25 20 30 12 50 19 S80 27 100 15 S130 21 150 9 S190 18 220 7" /></svg></div></article>
+    </section>
+
+    <section class="main-grid">
+      <article class="surface risk-surface reveal" id="risk">
+        <div class="surface-head"><div><div class="eyebrow dark">AI RISK ENGINE <span class="tiny-live"><i></i> RUNNING</span></div><h2>Wildfire risk assessment</h2><p>Composite environmental risk score from simulated inputs.</p></div><span class="model-badge">MODEL · DEMO v1.0</span></div>
+        <div class="risk-layout">
+          <div class="gauge-wrap"><div class="gauge" id="gauge"><div class="gauge-center"><strong id="riskValue">24</strong><span>RISK SCORE</span><small>/ 100</small></div></div><div class="gauge-caption"><span class="gauge-dot"></span><b id="gaugeCaption">LOW RISK</b></div></div>
+          <div class="risk-detail"><div class="risk-status" id="riskStatus"><span>●</span> CONDITIONS STABLE</div><h3 id="riskTitle">A calm forest is a protected forest.</h3><p id="riskMessage">Current simulated readings indicate a low demonstration risk score. Continue routine monitoring.</p><div class="risk-scale"><div><span class="scale-low"></span>Low <b>0–30</b></div><div><span class="scale-mid"></span>Moderate <b>31–60</b></div><div><span class="scale-high"></span>High <b>61–100</b></div></div></div>
+        </div>
+        <div class="model-note"><span class="model-icon">∑</span><div><b>Demonstration risk model</b><code>0.30 × Temp + 0.25 × Dryness + 0.25 × Wind + 0.20 × (100 − Humidity)</code><small>Inputs are normalized to a 0–100 scale. This is not a validated wildfire forecasting model.</small></div></div>
+      </article>
+
+      <article class="surface network-surface reveal">
+        <div class="surface-head"><div><div class="eyebrow dark">CONNECTED NETWORK</div><h2>Monitoring nodes</h2><p>Virtual sensor endpoints.</p></div><span class="node-count"><b>03</b> NODES</span></div>
+        <div class="network-summary"><div class="network-ring"><span>03<small>/03</small></span></div><div><b>Demo network ready</b><small>All virtual nodes responding</small><div class="network-bar"><i></i></div></div></div>
+        <div class="node-list">
+          <div class="node"><span class="node-emblem">N</span><div><b>North Ridge</b><small>Virtual sensor node · Zone 01</small></div><span class="node-online"><i></i> ONLINE</span></div>
+          <div class="node"><span class="node-emblem">C</span><div><b>Central Valley</b><small>Virtual sensor node · Zone 02</small></div><span class="node-online"><i></i> ONLINE</span></div>
+          <div class="node"><span class="node-emblem">S</span><div><b>South Buffer</b><small>Virtual sensor node · Zone 03</small></div><span class="node-online"><i></i> ONLINE</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="lower-grid" id="zones">
+      <article class="surface map-surface reveal"><div class="surface-head"><div><div class="eyebrow dark">SPATIAL OVERVIEW</div><h2>Forest monitoring zones</h2><p>Illustrative zone layout for the prototype.</p></div><span class="map-legend"><i></i> Virtual node</span></div>
+        <div class="forest-map"><div class="map-contours"></div><div class="map-river"></div><div class="map-path path-one"></div><div class="map-path path-two"></div>
+          <div class="map-pin pin-one"><span class="pin-pulse"></span><b>NORTH RIDGE</b><small>ZONE 01 · LOW</small></div>
+          <div class="map-pin pin-two"><span class="pin-pulse"></span><b>CENTRAL VALLEY</b><small>ZONE 02 · MONITORING</small></div>
+          <div class="map-pin pin-three"><span class="pin-pulse"></span><b>SOUTH BUFFER</b><small>ZONE 03 · LOW</small></div>
+          <div class="map-scale">SCHEMATIC VIEW · NOT GPS DATA</div><div class="map-compass">N <span>↑</span></div>
+        </div>
+      </article>
+      <article class="surface events-surface reveal" id="events"><div class="surface-head"><div><div class="eyebrow dark">ACTIVITY STREAM</div><h2>Events & alerts</h2><p>Recent simulation activity.</p></div><button class="clear-btn" id="clearAlerts">Clear all ↗</button></div>
+        <div class="event-list" id="alertList"><div class="empty-event"><span>✓</span><div><b>No active alerts</b><small>Simulation is running normally.</small></div></div></div>
+        <div class="event-footer"><span class="event-pulse"></span> EVENT LOG <span id="eventCount">00 EVENTS</span></div>
+      </article>
+    </section>
+
+    <section class="surface simulator reveal" id="controls"><div class="surface-head"><div><div class="eyebrow dark">INTERACTIVE LAB</div><h2>Environmental scenario simulator</h2><p>Adjust virtual sensor values and observe how the demonstration risk score responds.</p></div><button class="reset-btn" id="resetBtn">↺ Reset scenario</button></div>
+      <div class="controls-grid">
+        <label class="control"><span>Temperature <b id="tempOut">32 °C</b></span><input id="tempInput" type="range" min="10" max="60" value="32"><small>10–60 °C</small></label>
+        <label class="control"><span>Humidity <b id="humidityOut">48 %</b></span><input id="humidityInput" type="range" min="5" max="100" value="48"><small>5–100 %</small></label>
+        <label class="control"><span>Smoke index <b id="smokeOut">12 %</b></span><input id="smokeInput" type="range" min="0" max="100" value="12"><small>0–100 index</small></label>
+        <label class="control"><span>Wind speed <b id="windOut">14 km/h</b></span><input id="windInput" type="range" min="0" max="80" value="14"><small>0–80 km/h</small></label>
+        <label class="control"><span>Vegetation dryness <b id="dryOut">35 %</b></span><input id="dryInput" type="range" min="0" max="100" value="35"><small>0–100 %</small></label>
+      </div>
+      <div class="scenario-actions"><button class="button button-danger" id="testHigh">⚠ Simulate high-risk scenario</button><button class="button button-soft" id="testSafe">✓ Simulate safe scenario</button><span class="scenario-hint">Changes update the dashboard instantly.</span></div>
+      <div class="safety-note"><span>ⓘ</span><p><b>Prototype safety notice.</b> This is an educational simulation, not an operational wildfire prediction, emergency warning, or evacuation service. No physical sensors, cloud services, or emergency channels are connected. Never use this prototype for real-world safety decisions.</p></div>
+    </section>
+    <footer><div class="footer-brand">FOREST<span>GUARD</span> <i>AI</i></div><span>BUILT FOR A SAFER, GREENER TOMORROW</span><span>PROTOTYPE · SIMULATION MODE</span></footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
